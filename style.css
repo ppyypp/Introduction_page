@@ -1,0 +1,248 @@
+:root {
+    --purple-900: #3b0764;
+    --purple-800: #5b21b6;
+    --purple-600: #7c3aed;
+    --purple-500: #8b5cf6;
+    --purple-400: #a78bfa;
+    --purple-300: #c4b5fd;
+    --purple-200: #ddd6fe;
+    --purple-100: #ede9fe;
+    --purple-50: #f5f3ff;
+    --text-dark: #1e1b4b;
+    --text-body: #4c4669;
+    --text-muted: #8b85a8;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    color: var(--text-dark);
+    background: var(--purple-50);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: clamp(520px, 75vh, 760px);
+    padding: 60px 48px 0;
+    background: linear-gradient(160deg, #faf8ff 0%, #ede9fe 40%, #e8e0ff 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-inner {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hero-tag {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--purple-600);
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--purple-900);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.desk-scene {
+    width: min(500px, 100%);
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+}
+
+.content-section {
+    padding: 80px 48px;
+    background: white;
+}
+
+.content-section + .content-section {
+    border-top: 1px solid var(--purple-100);
+}
+
+.section-inner {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--purple-500);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--purple-900);
+    margin-bottom: 32px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 3px;
+    background: var(--purple-400);
+    border-radius: 2px;
+    margin-top: 12px;
+}
+
+.simple-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.simple-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.95rem;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--purple-100);
+}
+
+.simple-list .simple-row:last-child {
+    border-bottom: none;
+}
+
+.simple-row--top {
+    align-items: flex-start;
+    padding-bottom: 8px;
+}
+
+.simple-key {
+    font-weight: 600;
+    color: var(--purple-800);
+    min-width: 80px;
+    flex-shrink: 0;
+}
+
+.simple-row--top .simple-key {
+    padding-top: 2px;
+}
+
+.simple-key::before {
+    content: '✦';
+    display: inline-block;
+    margin-right: 8px;
+    color: var(--purple-500);
+}
+
+.simple-text {
+    flex: 1;
+    color: var(--text-body);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.simple-text--block {
+    line-height: 1.8;
+}
+
+.simple-row--tags {
+    align-items: flex-start;
+}
+
+.simple-row--tags .simple-key {
+    padding-top: 4px;
+}
+
+.skill-tags {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    display: inline-block;
+    background: var(--purple-100);
+    color: var(--purple-800);
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    border: 1px solid var(--purple-200);
+}
+
+footer .simple-text {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.simple-list--footer {
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 10px;
+}
+
+.simple-list--footer .simple-key {
+    min-width: 64px;
+    color: var(--purple-300);
+}
+
+.simple-list--footer .simple-row {
+    border-bottom-color: rgba(255, 255, 255, 0.15);
+    justify-content: center;
+}
+
+footer {
+    background: linear-gradient(135deg, var(--purple-900), #312e81);
+    color: white;
+    text-align: center;
+    padding: 48px 20px;
+}
+
+footer h2,
+.footer-title {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    color: white;
+}
+
+footer p { 
+    margin: 6px 0; 
+    opacity: 0.85; 
+    font-size: 0.9rem; 
+}
+
